@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts — sourced from Figma design */
+  --font-heading: "Urbanist", sans-serif;
+  --font-display: "Anton SC", serif;
+  --font-body: "Fustat", sans-serif;
+  --font-nav: "Montserrat", sans-serif;
+  --font-secondary: "Poppins", sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
+
+  /* Brand colors */
+  --color-primary: #b91c1c;
+  --color-primary-dark: #991b1b;
+  --color-black: #0f172a;
+  --color-gray-body: #595959;
+  --color-gray-muted: #6b7280;
+  --color-card-bg: #fbfbfb;
+  --color-card-border: #e9e9e9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Fustat", sans-serif;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
