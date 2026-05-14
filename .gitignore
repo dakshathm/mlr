@@ -6,5 +6,6 @@ frontend/.next/
 frontend/node_modules/
 **/__pycache__/
 **/*.pyc
+docker-compose.override.yml
 .DS_Store
 **/*.tsbuildinfo
