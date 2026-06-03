@@ -4,6 +4,7 @@ from sqlalchemy import JSON, Boolean, Integer, String
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from uuid_extensions import uuid7
+from app.models.faq import FAQ
 
 from app.models.base import Base, TimestampMixin
 
@@ -22,6 +23,6 @@ class Route(Base, TimestampMixin):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
     fares: Mapped[list["Fare"]] = relationship("Fare", back_populates="route", cascade="all, delete-orphan")
-    faqs: Mapped[list["FAQ"]] = relationship("FAQ", back_populates="route", cascade="all, delete-orphan", order_by="FAQ.order")
+    faqs: Mapped[list["FAQ"]] = relationship(FAQ, back_populates="route", cascade="all, delete-orphan", order_by=FAQ.order)
     testimonials: Mapped[list["Testimonial"]] = relationship("Testimonial", back_populates="route")
     inquiries: Mapped[list["Inquiry"]] = relationship("Inquiry", back_populates="route")
