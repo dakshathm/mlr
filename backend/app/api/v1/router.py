@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from app.api.v1 import (
+    analytics_api,
     auth_api,
     blog_api,
     fares_api,
@@ -21,3 +22,4 @@ v1_router.include_router(testimonials_api.router)
 v1_router.include_router(blog_api.router)
 v1_router.include_router(auth_api.router)
 v1_router.include_router(upload_api.router)
+v1_router.include_router(analytics_api.router)

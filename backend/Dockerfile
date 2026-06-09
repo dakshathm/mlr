@@ -12,7 +12,7 @@ FROM python:3.12-slim AS runtime
 WORKDIR /app
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libpq-dev \
+    && apt-get install -y --no-install-recommends libpq-dev bash \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /wheels /wheels
@@ -21,6 +21,8 @@ RUN pip install --no-cache-dir --no-index --find-links=/wheels /wheels/*.whl \
 
 COPY . .
 
-EXPOSE 8000
+RUN chmod +x scripts/start.sh
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+EXPOSE 8009
+
+CMD ["bash", "scripts/start.sh"]

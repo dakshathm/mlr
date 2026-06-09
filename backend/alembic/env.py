@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from app.core.config import settings
 from app.models.base import Base
-from app.models import admin, blog_post, fare, faq, inquiry, route, testimonial, vehicle  # noqa: F401
+from app.models import admin, blog_post, fare, faq, inquiry, refresh_token, route, testimonial, vehicle  # noqa: F401
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)

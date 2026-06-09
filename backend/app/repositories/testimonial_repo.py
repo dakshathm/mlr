@@ -14,7 +14,9 @@ class TestimonialRepository:
         q = select(Testimonial).where(Testimonial.is_shown == True)
         if route_id:
             q = q.where(Testimonial.route_id == route_id)
-        result = await self.db.execute(q.order_by(Testimonial.google_time.desc()))
+        # Apply ordering before executing the query
+        q = q.order_by(Testimonial.google_time.desc())
+        result = await self.db.execute(q)
         return list(result.scalars().all())
 
     async def get_all_admin(self) -> list[Testimonial]:

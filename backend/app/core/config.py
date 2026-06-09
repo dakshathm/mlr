@@ -9,9 +9,9 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
-    ADMIN_EMAIL: str
-    ADMIN_PASSWORD: str = "admin@2025"
-    CORS_ORIGINS: list[str] = ["http://localhost:3000"]
+    ADMIN_EMAIL: str = "admin@gmail.com"
+    ADMIN_PASSWORD: str = "admin@2026"
+    CORS_ORIGINS: list[str] = ["http://localhost:3000", "http://localhost:3005"]
 
     CLOUDFLARE_ACCOUNT_ID: str = ""
     R2_ACCESS_KEY_ID: str = ""

@@ -6,7 +6,7 @@ from jose import JWTError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import get_db
-from app.core.security import decode_token
+from app.core.security import decode_access_token as decode_token
 from app.models.admin import Admin
 from app.repositories.admin_repo import AdminRepository
 
@@ -34,3 +34,7 @@ async def get_current_admin(
             headers={"WWW-Authenticate": "Bearer"},
         )
     return admin
+
+
+# Alias used by analytics and other admin-only routes
+require_admin = get_current_admin
