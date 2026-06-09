@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
     ADMIN_EMAIL: str
+    ADMIN_PASSWORD: str = "admin@2025"
     CORS_ORIGINS: list[str] = ["http://localhost:3000"]
 
     CLOUDFLARE_ACCOUNT_ID: str = ""
